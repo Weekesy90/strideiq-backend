@@ -17,6 +17,10 @@ app.use(express.json());
 
 const BASE_URL = "https://intervals.icu/api/v1";
 
+app.get("/", (_, res) => {
+  res.json({ status: "ok", message: "StrideIQ backend is running" });
+});
+
 app.get("/activities", async (req, res) => {
   const { athleteId, apiKey, oldest, newest } = req.query;
 
